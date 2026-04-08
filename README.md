@@ -23,7 +23,8 @@ A simple and clean Habit Tracker web app built using HTML, CSS, and JavaScript.
 - Android app version
 
 ## Author
-S SUNERA 
+S SUNERA
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -108,7 +109,7 @@ canvas {
 </head>
 <body>
 
-<header>Habit Tracker</header>
+<header>📅 Habit Tracker</header>
 
 <div class="container">
 
@@ -168,6 +169,13 @@ function addTask() {
   render();
 }
 
+// ✅ NEW DELETE FUNCTION
+function deleteTask(index) {
+  tasks.splice(index, 1);
+  save();
+  render();
+}
+
 function update(i, status) {
   tasks[i].status = status;
   save();
@@ -200,8 +208,14 @@ function render() {
     failBtn.textContent = "✖";
     failBtn.onclick = () => update(i, "fail");
 
+    // ✅ NEW DELETE BUTTON
+    let deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "🗑";
+    deleteBtn.onclick = () => deleteTask(i);
+
     btns.appendChild(doneBtn);
     btns.appendChild(failBtn);
+    btns.appendChild(deleteBtn);
 
     div.appendChild(span);
     div.appendChild(btns);
