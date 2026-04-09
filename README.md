@@ -109,7 +109,7 @@ canvas {
 </head>
 <body>
 
-<header>📅 Habit Tracker</header>
+<header>Habit Tracker</header>
 
 <div class="container">
 
